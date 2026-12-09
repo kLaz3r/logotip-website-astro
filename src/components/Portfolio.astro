@@ -1,0 +1,324 @@
+---
+import { Picture, getImage } from "astro:assets";
+import { ArrowUpRight, Expand, X } from "@lucide/astro";
+import SectionLabel from "./SectionLabel.astro";
+import {
+  portfolioCategories,
+  portfolioItems,
+} from "../data/portfolio";
+import { sectionLink } from "../data/site";
+
+const pathname = Astro.url.pathname;
+
+const items = await Promise.all(
+  portfolioItems.map(async (item) => {
+    const lightbox = await getImage({
+      src: item.image,
+      width: 1600,
+      height: 2000,
+      fit: "cover",
+      format: "webp",
+      quality: 84,
+    });
+
+    return { ...item, lightboxSrc: lightbox.src };
+  }),
+);
+---
+
+<section id="portofoliu" class="section-pad relative bg-white">
+  <div class="container-shell">
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7">
+        <SectionLabel label="Portofoliu" class="text-brand-teal" />
+        <h2
+          class="mt-5 text-[clamp(2.25rem,4.8vw,4.4rem)] font-extrabold leading-[0.96] tracking-[-0.05em] text-brand-purple"
+        >
+          Lucrări care{" "}<br />
+          <span class="text-brand-orange">spun povestea ta.</span>
+        </h2>
+      </div>
+      <div class="reveal lg:col-span-5 lg:pb-2">
+        <p class="max-w-md text-[15px] leading-relaxed text-brand-ink/65 sm:text-base">
+          O selecție vizuală de materiale, obiecte personalizate și papetărie
+          realizate pentru oameni și afaceri.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal mt-10 flex flex-col gap-4 border-y border-brand-ink/10 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrează lucrările">
+        {
+          portfolioCategories.map((category) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter={category.slug}
+              aria-controls="portfolio-grid"
+              aria-pressed={category.slug === "toate" ? "true" : "false"}
+            >
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-ink/50">
+        {items.length} imagini · selecție vizuală
+      </p>
+    </div>
+
+    <p id="portfolio-status" class="sr-only" aria-live="polite">
+      {items.length} lucrări afișate.
+    </p>
+
+    <div
+      id="portfolio-grid"
+      class="reveal mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3"
+    >
+      {
+        items.map((item) => (
+          <div data-portfolio-item data-category={item.category}>
+            <a
+              href={item.lightboxSrc}
+              target="_blank"
+              rel="noopener"
+              data-lightbox
+              data-full={item.lightboxSrc}
+              data-title={item.title}
+              data-category={item.categoryLabel}
+              class="group relative block aspect-[4/5] overflow-hidden rounded-lg bg-brand-cream ring-1 ring-inset ring-brand-ink/10"
+            >
+              <Picture
+                src={item.image}
+                formats={["avif", "webp"]}
+                widths={[400, 640, 900]}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 43vw"
+                loading="lazy"
+                alt={item.alt}
+                class="size-full object-cover transition duration-700 group-hover:scale-[1.045] motion-reduce:transition-none"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-purple-deep/90 via-brand-purple-deep/15 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              >
+              </div>
+              <div class="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-5">
+                <p class="text-[9px] font-extrabold uppercase tracking-[0.17em] text-brand-yellow">
+                  {item.categoryLabel}
+                </p>
+                <div class="mt-1.5 flex items-end justify-between gap-3">
+                  <h3 class="max-w-[18ch] text-sm font-extrabold leading-tight tracking-[-0.02em] sm:text-base">
+                    {item.title}
+                  </h3>
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-brand-yellow group-hover:text-brand-purple">
+                    <Expand class="size-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-8 flex flex-col justify-between gap-5 border-t border-brand-ink/10 pt-6 sm:flex-row sm:items-center">
+      <p class="max-w-2xl text-sm leading-relaxed text-brand-ink/55">
+        Fiecare lucrare pornește de la o idee. Hai să o punem în practică pe a ta.
+      </p>
+      <a href={sectionLink(pathname, "contact")} class="link-arrow shrink-0 text-brand-purple">
+        Povestește-ne despre proiect
+        <ArrowUpRight class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <dialog
+    id="portfolio-lightbox"
+    aria-labelledby="lightbox-title"
+    class="w-[calc(100vw-1rem)] max-w-5xl overflow-hidden rounded-xl bg-brand-purple-deep text-white shadow-2xl"
+  >
+    <div class="relative">
+      <button
+        type="button"
+        data-lightbox-close
+        class="absolute right-3 top-3 z-20 grid size-10 place-items-center rounded-full bg-brand-ink/45 text-white backdrop-blur-md transition-colors hover:bg-brand-yellow hover:text-brand-purple sm:right-4 sm:top-4"
+        aria-label="Închide imaginea"
+      >
+        <X class="size-5" aria-hidden="true" />
+      </button>
+
+      <div class="flex items-center justify-center p-2 sm:p-3">
+        <img
+          id="lightbox-image"
+          src=""
+          alt=""
+          width="1600"
+          height="2000"
+          class="max-h-[70dvh] w-auto max-w-full rounded-[1rem] object-contain"
+        />
+      </div>
+
+      <div class="flex flex-col justify-between gap-4 bg-brand-paper px-5 py-4 text-brand-ink sm:flex-row sm:items-center sm:px-6">
+        <div>
+          <p id="lightbox-category" class="eyebrow text-brand-teal">Portofoliu</p>
+          <h2 id="lightbox-title" class="mt-1.5 text-lg font-extrabold tracking-[-0.03em] sm:text-xl">
+            Lucrare Logotip
+          </h2>
+        </div>
+        <a
+          id="lightbox-open"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="link-arrow shrink-0 text-brand-purple"
+        >
+          Deschide imaginea
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .filter-btn {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(31 27 29 / 0.12);
+    border-radius: 0.3rem;
+    background: #fff;
+    padding: 0.35rem 0.9rem;
+    color: rgb(31 27 29 / 0.64);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .filter-btn:hover {
+    border-color: rgb(76 21 92 / 0.35);
+    color: var(--color-brand-purple);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    border-color: var(--color-brand-purple);
+    background: var(--color-brand-purple);
+    color: #fff;
+  }
+
+  [data-portfolio-item][hidden] {
+    display: none;
+  }
+
+  #portfolio-grid.filtered > [data-portfolio-item]:not([hidden]) {
+    animation: portfolio-in 280ms ease both;
+  }
+
+  @keyframes portfolio-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #portfolio-grid.filtered > [data-portfolio-item]:not([hidden]) {
+      animation: none;
+    }
+  }
+
+  :global(html.dialog-open) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const grid = document.getElementById("portfolio-grid");
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-portfolio-item]");
+  const status = document.getElementById("portfolio-status");
+  const lightbox = document.getElementById(
+    "portfolio-lightbox",
+  ) as HTMLDialogElement | null;
+  const lightboxImage = document.getElementById(
+    "lightbox-image",
+  ) as HTMLImageElement | null;
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCategory = document.getElementById("lightbox-category");
+  const lightboxOpen = document.getElementById(
+    "lightbox-open",
+  ) as HTMLAnchorElement | null;
+
+  const syncScrollLock = () => {
+    const anyOpen = Boolean(document.querySelector("dialog[open]"));
+    document.documentElement.classList.toggle("dialog-open", anyOpen);
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter ?? "toate";
+
+      filterButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === button));
+      });
+
+      let visible = 0;
+      items.forEach((item) => {
+        const show = filter === "toate" || item.dataset.category === filter;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (status) {
+        status.textContent = `${visible} ${
+          visible === 1 ? "lucrare afișată" : "lucrări afișate"
+        }.`;
+      }
+
+      grid?.classList.remove("filtered");
+      // Restart the small entrance animation after filtering.
+      void grid?.offsetWidth;
+      grid?.classList.add("filtered");
+    });
+  });
+
+  if (lightbox) {
+    lightbox.addEventListener("close", syncScrollLock);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach((button) => {
+      button.addEventListener("click", () => lightbox.close());
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-lightbox]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        if (lightboxImage) {
+          lightboxImage.src = link.dataset.full ?? link.href;
+          lightboxImage.alt = link.querySelector("img")?.alt ?? "";
+        }
+        if (lightboxTitle) lightboxTitle.textContent = link.dataset.title ?? "Lucrare Logotip";
+        if (lightboxCategory) {
+          lightboxCategory.textContent = link.dataset.category ?? "Portofoliu";
+        }
+        if (lightboxOpen) lightboxOpen.href = link.dataset.full ?? link.href;
+
+        lightbox.showModal();
+        syncScrollLock();
+      });
+    });
+  }
+</script>

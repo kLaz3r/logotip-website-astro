@@ -1,0 +1,135 @@
+---
+import { Picture } from "astro:assets";
+import ServiceIcon from "./ServiceIcon.astro";
+import type { ServiceGroup } from "../data/services";
+
+interface Props {
+  group: ServiceGroup;
+  index: number;
+}
+
+const { group, index } = Astro.props;
+
+const fallbackTones = ["yellow", "teal", "orange", "purple"] as const;
+const tone = group.tone ?? fallbackTones[index % fallbackTones.length];
+
+const tones = {
+  purple: {
+    panel: "bg-brand-purple text-white",
+    title: "text-white",
+    copy: "text-white/70",
+    items: "text-white/60",
+    iconTile: "bg-white/10 text-brand-yellow ring-1 ring-inset ring-white/15",
+  },
+  teal: {
+    panel: "bg-brand-teal text-white",
+    title: "text-white",
+    copy: "text-white/70",
+    items: "text-white/60",
+    iconTile: "bg-white/10 text-brand-yellow ring-1 ring-inset ring-white/15",
+  },
+  yellow: {
+    panel: "bg-brand-yellow text-brand-ink",
+    title: "text-brand-ink",
+    copy: "text-brand-ink/70",
+    items: "text-brand-ink/65",
+    iconTile: "bg-brand-purple/10 text-brand-purple ring-1 ring-inset ring-brand-purple/15",
+  },
+  orange: {
+    panel: "bg-brand-orange text-brand-ink",
+    title: "text-brand-ink",
+    copy: "text-brand-ink/70",
+    items: "text-brand-ink/65",
+    iconTile: "bg-brand-purple/10 text-brand-purple ring-1 ring-inset ring-brand-purple/15",
+  },
+} as const;
+
+const style = tones[tone];
+const isFeature = Boolean(group.image || group.visualIcon);
+const isReversed = index % 2 === 1;
+---
+
+{
+  isFeature ? (
+    <section class="container-shell py-4 sm:py-6">
+      <div class:list={["rounded-2xl px-6 py-8 sm:px-9 sm:py-10", style.panel]}>
+        <div class="grid items-start gap-7 lg:grid-cols-12 lg:gap-10">
+          <div class:list={["lg:col-span-6", isReversed ? "lg:order-2" : "lg:order-1"]}>
+            <h2
+              class:list={[
+                "max-w-[18ch] break-words text-[clamp(1.65rem,3vw,2.8rem)] font-extrabold uppercase leading-[0.98] tracking-[0.01em]",
+                style.title,
+              ]}
+            >
+              {group.title}
+            </h2>
+            {group.description && (
+              <p class:list={["mt-4 max-w-xl text-sm leading-relaxed sm:text-base", style.copy]}>
+                {group.description}
+              </p>
+            )}
+            {group.items.length > 0 && (
+              <p class:list={["mt-4 max-w-xl text-sm font-semibold leading-relaxed", style.items]}>
+                {group.items.join(" · ")}
+              </p>
+            )}
+          </div>
+
+          <div class:list={["lg:col-span-6", isReversed ? "lg:order-1" : "lg:order-2"]}>
+            {group.image ? (
+              <div class="overflow-hidden rounded-lg">
+                <Picture
+                  src={group.image}
+                  formats={["avif", "webp"]}
+                  widths={[480, 720, 960]}
+                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  loading="lazy"
+                  alt={group.imageAlt ?? group.title}
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            ) : (
+              <div
+                class:list={[
+                  "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg",
+                  style.iconTile,
+                ]}
+                aria-hidden="true"
+              >
+                <div class="pattern-dots absolute inset-0 opacity-20"></div>
+                <span class="absolute left-6 top-6 size-16 rounded-full border border-current opacity-15"></span>
+                <ServiceIcon
+                  name={group.visualIcon ?? "sparkles"}
+                  class="relative size-20 sm:size-28"
+                  strokeWidth={1.1}
+                />
+                <span class="absolute bottom-5 right-6 text-[10px] font-extrabold uppercase tracking-[0.18em] opacity-40">
+                  Logotip
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="container-shell py-7 sm:py-9">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="break-words text-xl font-extrabold uppercase tracking-[0.01em] text-brand-purple sm:text-2xl">
+          {group.title}
+        </h2>
+        {group.description && (
+          <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-ink/65 sm:text-base">
+            {group.description}
+          </p>
+        )}
+        {group.items.length > 0 && (
+          <p class="mx-auto mt-4 max-w-2xl text-sm font-semibold leading-relaxed text-brand-ink/65">
+            {group.items.join(" · ")}
+          </p>
+        )}
+        <span class="mx-auto mt-6 block h-0.5 w-12 bg-brand-yellow" aria-hidden="true"></span>
+      </div>
+    </section>
+  )
+}

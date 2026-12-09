@@ -1,0 +1,42 @@
+---
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { contactFallback } from "../data/site";
+---
+
+<MainLayout
+  title="Pagina nu a fost găsită | Logotip"
+  description="Pagina căutată nu există sau a fost mutată."
+  noindex
+>
+  <section class="relative overflow-hidden bg-brand-purple py-24 text-white sm:py-32">
+    <div class="pattern-dots absolute right-0 top-0 h-full w-1/2 text-white/[0.06]" aria-hidden="true"></div>
+    <div class="container-shell relative">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-brand-yellow">Eroare 404</p>
+        <h1
+          class="mt-5 text-[clamp(4rem,12vw,9rem)] font-extrabold leading-[0.8] tracking-[-0.07em] text-brand-yellow"
+        >
+          404
+        </h1>
+        <h2 class="mt-6 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">
+          Pagina asta a rămas pe altă masă.
+        </h2>
+        <p class="mt-4 max-w-md text-base leading-relaxed text-white/65">
+          Linkul pe care l-ai urmat nu duce nicăieri. Hai să te ducem înapoi la
+          lucrurile care contează.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/" class="btn btn-yellow">
+            <ArrowLeft class="size-4" aria-hidden="true" />
+            Înapoi acasă
+          </a>
+          <a href={contactFallback("/404")} class="btn btn-outline-light">
+            Contactează-ne
+            <ArrowUpRight class="size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

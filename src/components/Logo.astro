@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import logoColor from "../assets/brand/logo-horizontal-color.png";
+import logoWhite from "../assets/brand/logo-horizontal-white.png";
+
+interface Props {
+  variant?: "color" | "white";
+  class?: string;
+  loading?: "eager" | "lazy";
+}
+
+const {
+  variant = "color",
+  class: className = "w-[150px] sm:w-[172px]",
+  loading = "eager",
+} = Astro.props;
+
+const source = variant === "white" ? logoWhite : logoColor;
+---
+
+<Image
+  src={source}
+  alt="Logotip — print & graphics"
+  widths={[240, 360, 480]}
+  sizes="(min-width: 1024px) 180px, 150px"
+  format="webp"
+  loading={loading}
+  decoding={loading === "eager" ? "sync" : "async"}
+  class={`h-auto ${className}`}
+/>

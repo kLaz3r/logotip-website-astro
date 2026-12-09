@@ -1,0 +1,207 @@
+---
+import { ArrowUpRight, Clock, MapPin, Phone } from "@lucide/astro";
+import Logo from "./Logo.astro";
+import SocialIcon from "./SocialIcon.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import {
+  contactFallback,
+  isWhatsappConfigured,
+  phoneLink,
+  sectionLink,
+  site,
+  whatsappLink,
+} from "../data/site";
+import { services } from "../data/services";
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/";
+const contactHref = contactFallback(pathname);
+const telHref = phoneLink() ?? contactHref;
+const waHref = whatsappLink() ?? contactHref;
+const year = new Date().getFullYear();
+const footerServices = services.slice(0, 6);
+---
+
+<footer class="relative overflow-hidden bg-brand-purple-deep text-white">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="pattern-dots absolute right-0 top-0 h-64 w-1/3 text-white/[0.05]"></div>
+    <div
+      class="absolute -bottom-40 right-[6%] size-96 rounded-full border-[60px] border-brand-teal/20"
+    >
+    </div>
+  </div>
+
+  <div class="container-shell relative">
+    <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+      <div class="sm:col-span-2 lg:col-span-4">
+        <a href="/" aria-label="Logotip — pagina principală" class="inline-block">
+          <Logo variant="white" loading="lazy" class="w-[178px]" />
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
+          Print, personalizare și publicitate în Bacău, din 2004. Un laborator
+          de idei pentru afaceri și persoane fizice.
+        </p>
+        <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-brand-yellow">
+          <span class="size-1.5 rounded-full bg-brand-yellow"></span>
+          Pasiune pentru imagine &amp; culoare
+        </div>
+
+        <div class="mt-6">
+          {
+            site.social.length > 0 ? (
+              <ul class="flex items-center gap-2">
+                {site.social.map((social) => (
+                  <li>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      class="grid size-10 place-items-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-brand-yellow hover:text-brand-purple"
+                    >
+                      <SocialIcon icon={social.icon} class="size-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="flex items-center gap-2 text-[11px] font-semibold text-white/50">
+                <SocialIcon icon="facebook" class="size-4" />
+                <SocialIcon icon="instagram" class="size-4" />
+                Profilurile sociale vor fi adăugate în curând.
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-yellow">
+          Servicii
+        </h2>
+        <ul class="mt-5 space-y-2.5">
+          {
+            footerServices.map((service) => (
+              <li>
+                <a
+                  href={`/servicii/${service.slug}/`}
+                  class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+                >
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+          <li class="pt-1">
+            <a
+              href={sectionLink(pathname, "servicii")}
+              class="link-arrow text-brand-yellow"
+            >
+              Toate serviciile
+              <ArrowUpRight class="size-3.5" aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h2 class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-yellow">
+          Companie
+        </h2>
+        <ul class="mt-5 space-y-2.5">
+          <li>
+            <a
+              href={isHome ? "#acasa" : "/"}
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Acasă</a>
+          </li>
+          <li>
+            <a
+              href={sectionLink(pathname, "despre")}
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Despre noi</a>
+          </li>
+          <li>
+            <a
+              href={sectionLink(pathname, "portofoliu")}
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Portofoliu</a>
+          </li>
+          <li>
+            <a
+              href={sectionLink(pathname, "contact")}
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Contact</a>
+          </li>
+          <li>
+            <a
+              href={sectionLink(pathname, "locatie")}
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Locație</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-brand-yellow">
+          Contact
+        </h2>
+        <ul class="mt-5 space-y-3.5">
+          <li>
+            <a
+              href={telHref}
+              class="flex items-start gap-3 text-sm font-semibold text-white/65 transition-colors hover:text-white"
+            >
+              <Phone class="mt-0.5 size-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+              {site.phone.display}
+            </a>
+          </li>
+          <li>
+            <a
+              href={waHref}
+              target={isWhatsappConfigured ? "_blank" : undefined}
+              rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+              class="flex items-start gap-3 text-sm font-semibold text-white/65 transition-colors hover:text-white"
+            >
+              <WhatsAppIcon class="mt-0.5 size-4 shrink-0 text-brand-yellow" />
+              WhatsApp
+            </a>
+          </li>
+          <li class="flex items-start gap-3 text-sm font-semibold leading-relaxed text-white/65">
+            <MapPin class="mt-0.5 size-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+            <span>{site.address.line1}<br />{site.address.line2}</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm font-semibold leading-relaxed text-white/65">
+            <Clock class="mt-0.5 size-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+            <span>
+              {
+                site.hours.length > 0
+                  ? site.hours.map((row) => `${row.days}: ${row.hours}`).join(" · ")
+                  : site.hoursPlaceholder
+              }
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Logotip. Toate drepturile rezervate.</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href={site.legal.privacy} class="transition-colors hover:text-white/70">
+          Politica de confidențialitate
+        </a>
+        <a href={site.legal.cookies} class="transition-colors hover:text-white/70">
+          Politica de cookies
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <p
+    class="pointer-events-none select-none px-5 pb-2 text-center text-[clamp(4rem,15vw,12rem)] font-extrabold leading-[0.7] tracking-[-0.08em] text-white/[0.035] sm:px-8"
+    aria-hidden="true"
+  >
+    LOGOTIP
+  </p>
+</footer>

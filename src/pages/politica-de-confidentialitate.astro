@@ -1,0 +1,50 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import { contactFallback } from "../data/site";
+---
+
+<MainLayout
+  title="Politica de confidențialitate | Logotip"
+  description="Informații despre prelucrarea datelor personale pe website-ul Logotip."
+  noindex
+>
+  <section class="section-pad bg-brand-paper">
+    <div class="container-shell">
+      <div class="mx-auto max-w-3xl">
+        <p class="eyebrow text-brand-teal">Informații legale</p>
+        <h1
+          class="mt-5 text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[0.96] tracking-[-0.05em] text-brand-purple"
+        >
+          Politica de confidențialitate
+        </h1>
+        <div class="mt-8 rounded-[2rem] bg-white p-6 leading-relaxed text-brand-ink/65 ring-1 ring-brand-ink/10 sm:p-9">
+          <p class="font-semibold text-brand-ink/80">
+            Această pagină este în pregătire.
+          </p>
+          <p class="mt-4">
+            Textul final al politicii de confidențialitate va fi publicat înainte
+            de lansarea website-ului, după ce datele companiei și modalitatea de
+            colectare a informațiilor vor fi confirmate.
+          </p>
+          <p class="mt-4">
+            Website-ul include linkuri către WhatsApp și Google Maps. Accesarea
+            acestora implică prelucrarea datelor de către serviciile respective,
+            conform politicilor lor de confidențialitate.
+          </p>
+          <p class="mt-4">
+            Pentru orice întrebare legată de datele tale sau de activitatea
+            Logotip, ne poți contacta.
+          </p>
+          <a
+            href={contactFallback("/politica-de-confidentialitate/")}
+            class="btn btn-primary mt-6"
+          >
+            Mergi la contact
+            <ArrowUpRight class="size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

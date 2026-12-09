@@ -1,0 +1,135 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import {
+  isAddressConfigured,
+  isPhoneConfigured,
+  site,
+} from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = "/og-image.jpg",
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://logotip.example");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL(image, siteUrl);
+const isBusinessInfoReady = isAddressConfigured && isPhoneConfigured;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": new URL("/#website", siteUrl).toString(),
+      url: new URL("/", siteUrl).toString(),
+      name: site.name,
+      description: site.description,
+      inLanguage: "ro-RO",
+    },
+    ...(isBusinessInfoReady
+      ? [
+          {
+            "@type": ["LocalBusiness", "PrintShop"],
+            "@id": new URL("/#business", siteUrl).toString(),
+            name: site.name,
+            description: site.description,
+            url: new URL("/", siteUrl).toString(),
+            image: ogImageURL.toString(),
+            telephone: site.phone.e164,
+            hasMap: site.mapsUrl,
+            sameAs: site.social.map((profile) => profile.href),
+            openingHours: site.hours.map((row) => row.schema),
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: site.address.line1,
+              addressLocality: site.address.city,
+              addressCountry: site.address.countryCode,
+            },
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#4C155C" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/fonts/Gontserrat-Medium.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Gontserrat-ExtraBold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotip — print & graphics" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/*
+      Analytics: add the Google Analytics 4 snippet only after the measurement
+      ID is provided. Google Search Console verification goes here as well.
+      No tracking IDs are included in the initial version.
+    */}
+  </head>
+  <body class="bg-brand-paper text-brand-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only z-[100] rounded-full bg-brand-yellow px-5 py-3 font-extrabold text-brand-purple focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    >
+      Sari la conținut
+    </a>
+
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>

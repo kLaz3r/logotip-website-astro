@@ -1,0 +1,173 @@
+---
+import { Picture } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import type { Service } from "../data/services";
+
+interface Props {
+  service: Service;
+  class?: string;
+}
+
+const { service, class: className = "" } = Astro.props;
+
+const tones = {
+  purple: {
+    card: "bg-brand-purple text-white",
+    title: "text-white",
+    arrow: "bg-white/15 text-white",
+  },
+  teal: {
+    card: "bg-brand-teal text-white",
+    title: "text-white",
+    arrow: "bg-white/15 text-white",
+  },
+  yellow: {
+    card: "bg-brand-yellow text-brand-ink",
+    title: "text-brand-ink",
+    arrow: "bg-brand-purple/10 text-brand-purple",
+  },
+  orange: {
+    card: "bg-brand-orange text-brand-ink",
+    title: "text-brand-ink",
+    arrow: "bg-brand-purple/10 text-brand-purple",
+  },
+  white: {
+    card: "bg-white text-brand-ink ring-1 ring-inset ring-brand-ink/10",
+    title: "text-brand-ink",
+    arrow: "bg-brand-purple/10 text-brand-purple",
+  },
+  cream: {
+    card: "bg-brand-cream text-brand-ink",
+    title: "text-brand-ink",
+    arrow: "bg-brand-purple/10 text-brand-purple",
+  },
+} as const;
+
+const isPhotoCard = Boolean(service.image);
+const tone = tones[service.tone];
+
+const titleSizes: Record<string, string> = {
+  "print-copiere-scanare": "text-base sm:text-xl",
+  "imprimare-broderie-textila": "text-xl sm:text-2xl",
+  "invitatii-evenimente": "text-base sm:text-lg",
+  "cadouri-personalizate": "text-sm sm:text-2xl",
+  promotionale: "text-sm sm:text-lg",
+  stampile: "text-lg sm:text-2xl",
+  "cupe-medalii-trofee": "text-sm sm:text-lg",
+  "tablouri-canvas-postere": "text-sm sm:text-base",
+  "sisteme-afisare-semnalistica": "text-sm sm:text-base",
+  "colantari-productie-publicitara": "text-xl sm:text-2xl",
+  "creatie-grafica": "text-sm sm:text-base",
+  "alte-servicii": "text-base sm:text-lg",
+};
+
+const alignEnd = ["print-copiere-scanare", "stampile", "cadouri-personalizate"].includes(
+  service.slug,
+);
+const isBottom = ["promotionale", "colantari-productie-publicitara"].includes(service.slug);
+const isCenter = ["cupe-medalii-trofee", "alte-servicii", "invitatii-evenimente"].includes(
+  service.slug,
+);
+
+const frameClass =
+  service.slug === "print-copiere-scanare"
+    ? "ring-2 ring-inset ring-brand-orange"
+    : "ring-1 ring-inset ring-black/10";
+
+const titleClass = isPhotoCard ? "text-white" : tone.title;
+const arrowClass = isPhotoCard ? "bg-white/20 text-white" : tone.arrow;
+---
+
+<a
+  href={`/servicii/${service.slug}/`}
+  class:list={[
+    "service-card group relative isolate flex h-full min-h-[164px] flex-col overflow-hidden rounded-lg p-4 pb-12 transition duration-300 hover:brightness-[1.035] focus-visible:brightness-[1.035] motion-reduce:transition-none sm:min-h-[180px] sm:p-5 sm:pb-14 lg:min-h-0",
+    isPhotoCard ? "bg-brand-purple-deep text-white" : tone.card,
+    frameClass,
+    className,
+  ]}
+>
+  {
+    service.image && (
+      <>
+        <Picture
+          src={service.image}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 34vw, 92vw"
+          loading="lazy"
+          alt={service.imageAlt ?? ""}
+          class="absolute inset-0 -z-20 size-full object-cover transition duration-700 group-hover:scale-[1.035] motion-reduce:transition-none"
+        />
+        <div
+          class:list={[
+            "absolute inset-0 -z-10",
+            service.slug === "stampile"
+              ? "bg-gradient-to-b from-brand-orange/60 via-brand-purple-deep/50 to-brand-purple-deep/85"
+              : "bg-gradient-to-b from-brand-purple-deep/75 via-brand-purple-deep/30 to-brand-purple-deep/85",
+          ]}
+          aria-hidden="true"
+        />
+      </>
+    )
+  }
+
+  <div
+    class:list={[
+      "relative z-10 flex flex-1 flex-col",
+      isBottom ? "justify-end" : isCenter ? "justify-center" : "justify-start",
+    ]}
+  >
+    <h3
+      class:list={[
+        "max-w-[16ch] break-words font-extrabold uppercase leading-[1.03] tracking-[0.01em]",
+        titleClass,
+        titleSizes[service.slug] ?? "text-base sm:text-lg",
+        alignEnd ? "text-left sm:ml-auto sm:text-right" : "",
+      ]}
+    >
+      {service.title}
+    </h3>
+
+    {
+      service.slug === "invitatii-evenimente" && (
+        <div
+          class="mt-4 hidden flex-1 items-center justify-center sm:flex"
+          aria-hidden="true"
+        >
+          <div class="w-[76%] -rotate-2 rounded-[3px] bg-white px-4 py-3 text-[9px] font-bold uppercase leading-5 tracking-[0.06em] text-brand-ink/65 shadow-[0_10px_24px_-14px_rgb(31_27_29/0.55)]">
+            <p class="border-b border-brand-ink/10 pb-1 text-center">nuntă</p>
+            <p class="border-b border-brand-ink/10 py-1 text-center">botez</p>
+            <p class="pt-1 text-center">evenimente</p>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      service.slug === "cadouri-personalizate" && (
+        <div
+          class="mt-5 hidden flex-1 items-center justify-center sm:flex"
+          aria-hidden="true"
+        >
+          <div class="w-[78%] -rotate-2 rounded-[3px] bg-white px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.04em] text-brand-ink/60 shadow-[0_10px_24px_-14px_rgb(31_27_29/0.55)]">
+            <p class="border-b border-brand-ink/10 pb-1.5">agende</p>
+            <p class="border-b border-brand-ink/10 py-1.5">carnete</p>
+            <p class="border-b border-brand-ink/10 py-1.5">obiecte</p>
+            <p class="pt-1.5">cadouri</p>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <span
+    class:list={[
+      "absolute bottom-4 right-4 z-20 grid size-7 place-items-center rounded-full transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none sm:size-8",
+      arrowClass,
+    ]}
+    aria-hidden="true"
+  >
+    <ArrowUpRight class="size-3.5 sm:size-4" />
+  </span>
+</a>

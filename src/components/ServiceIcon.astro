@@ -1,0 +1,46 @@
+---
+import {
+  Flag,
+  Frame,
+  Gift,
+  Mail,
+  Megaphone,
+  PenTool,
+  Printer,
+  Shirt,
+  Signpost,
+  Sparkles,
+  Stamp,
+  Sticker,
+  Trophy,
+} from "@lucide/astro";
+import type { ServiceIcon as ServiceIconName } from "../data/services";
+
+interface Props {
+  name: ServiceIconName;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, class: className = "size-5", strokeWidth = 2 } = Astro.props;
+
+const icons = {
+  printer: Printer,
+  shirt: Shirt,
+  mail: Mail,
+  gift: Gift,
+  megaphone: Megaphone,
+  stamp: Stamp,
+  trophy: Trophy,
+  frame: Frame,
+  signpost: Signpost,
+  sticker: Sticker,
+  pen: PenTool,
+  sparkles: Sparkles,
+  flag: Flag,
+} as const;
+
+const Icon = icons[name];
+---
+
+<Icon class={className} stroke-width={strokeWidth} aria-hidden="true" />

@@ -1,0 +1,316 @@
+---
+import { ArrowUpRight, Clock, MapPin, Menu, Phone, X } from "@lucide/astro";
+import Logo from "./Logo.astro";
+import SocialIcon from "./SocialIcon.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import {
+  contactFallback,
+  isPhoneConfigured,
+  isWhatsappConfigured,
+  phoneLink,
+  sectionLink,
+  site,
+  whatsappLink,
+} from "../data/site";
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/";
+const contactHref = contactFallback(pathname);
+const telHref = phoneLink() ?? contactHref;
+const waHref = whatsappLink() ?? contactHref;
+
+const navItems = [
+  { label: "Acasă", href: isHome ? "#acasa" : "/" },
+  { label: "Servicii", href: sectionLink(pathname, "servicii") },
+  { label: "Despre noi", href: sectionLink(pathname, "despre") },
+  { label: "Portofoliu", href: sectionLink(pathname, "portofoliu") },
+  { label: "Contact", href: sectionLink(pathname, "contact") },
+];
+
+const hoursLine = site.hours
+  .map((row) => `${row.days} ${row.hours}`)
+  .join(" · ");
+---
+
+<div class="hidden border-b border-brand-ink/10 bg-white lg:block">
+  <div
+    class="container-shell flex h-9 items-center justify-between gap-6 text-[10px] font-semibold text-brand-ink/55"
+  >
+      <div class="flex min-w-0 items-center gap-6">
+        <a
+          href={site.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-w-0 items-center gap-2 transition-colors hover:text-brand-purple"
+        >
+          <MapPin class="size-3.5 shrink-0 text-brand-purple" aria-hidden="true" />
+          <span class="truncate">{site.address.line1}, {site.address.line2}</span>
+        </a>
+        <span class="hidden items-center gap-2 whitespace-nowrap xl:inline-flex">
+          <Clock class="size-3.5 shrink-0 text-brand-purple" aria-hidden="true" />
+          {hoursLine}
+        </span>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-5">
+        <a
+          href={telHref}
+          class="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-brand-purple"
+        >
+          <Phone class="size-3.5 text-brand-purple" aria-hidden="true" />
+          {site.phone.display}
+        </a>
+        <a
+          href={waHref}
+          target={isWhatsappConfigured ? "_blank" : undefined}
+          rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+          class="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-brand-purple"
+        >
+          <WhatsAppIcon class="size-3.5 text-brand-teal" />
+          WhatsApp
+        </a>
+        <span class="h-4 w-px bg-brand-ink/10" aria-hidden="true"></span>
+        <div class="flex items-center gap-1">
+          {
+            site.social.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="grid size-7 place-items-center rounded-full bg-brand-paper text-brand-purple transition-colors hover:bg-brand-purple hover:text-white"
+              >
+                <SocialIcon icon={social.icon} class="size-3.5" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+  </div>
+</div>
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-brand-ink/10 bg-white/95 backdrop-blur-md transition-shadow duration-300"
+>
+  <div class="container-shell">
+      <div class="flex h-[70px] items-center justify-between gap-4">
+        <a
+          href="/"
+          aria-label="Logotip — pagina principală"
+          class="relative z-10 shrink-0"
+        >
+          <Logo class="w-[136px] sm:w-[150px] xl:w-[162px]" />
+        </a>
+
+        <nav aria-label="Navigare principală" class="hidden lg:block">
+          <ul class="flex items-center gap-1">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="rounded-sm px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/60 transition-colors hover:bg-brand-paper hover:text-brand-purple"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href={telHref}
+            class="inline-flex size-10 items-center justify-center rounded-md bg-brand-paper text-brand-purple transition-colors hover:bg-brand-purple hover:text-white xl:w-auto xl:gap-2 xl:px-3"
+            aria-label={isPhoneConfigured ? `Sună la ${site.phone.display}` : "Vezi datele de contact"}
+          >
+            <Phone class="size-4" aria-hidden="true" />
+            <span class="hidden text-[10px] font-extrabold tracking-[0.08em] xl:inline">
+              {site.phone.display}
+            </span>
+          </a>
+
+          <a
+            href={waHref}
+            target={isWhatsappConfigured ? "_blank" : undefined}
+            rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+            class="hidden size-10 items-center justify-center rounded-md bg-brand-teal/10 text-brand-teal transition-colors hover:bg-brand-teal hover:text-white sm:inline-flex"
+            aria-label={isWhatsappConfigured ? "Contactează-ne pe WhatsApp" : "Vezi datele de contact"}
+          >
+            <WhatsAppIcon class="size-4" />
+          </a>
+
+          <a
+            href={contactHref}
+            class="btn btn-yellow hidden min-h-10 px-4 text-[10px] lg:inline-flex"
+          >
+            Cere ofertă
+            <ArrowUpRight class="size-3.5" aria-hidden="true" />
+          </a>
+
+          <button
+            id="menu-toggle"
+            type="button"
+            class="inline-flex size-11 items-center justify-center rounded-md bg-brand-purple text-white transition-colors hover:bg-brand-purple-deep lg:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Deschide meniul"
+          >
+            <Menu class="icon-menu size-5" aria-hidden="true" />
+            <X class="icon-close size-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-x-0 bottom-0 top-[70px] z-40 overflow-y-auto bg-white lg:hidden"
+  hidden
+>
+  <div class="container-shell flex min-h-full flex-col justify-between gap-8 py-6">
+    <nav aria-label="Navigare mobilă">
+      <ul>
+        {
+          navItems.map((item, index) => (
+            <li class="border-b border-brand-ink/10">
+              <a
+                href={item.href}
+                class="group flex items-center justify-between gap-4 py-4 text-xl font-extrabold uppercase tracking-[-0.01em] text-brand-purple"
+              >
+                <span class="flex items-baseline gap-3">
+                  <span class="text-[10px] font-bold tracking-[0.12em] text-brand-purple/35">
+                    0{index + 1}
+                  </span>
+                  {item.label}
+                </span>
+                <ArrowUpRight
+                  class="size-5 shrink-0 text-brand-purple/30 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand-purple"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="space-y-5">
+      <ul class="space-y-3 text-sm font-semibold text-brand-ink/65">
+        <li class="flex items-start gap-3">
+          <MapPin class="mt-0.5 size-4 shrink-0 text-brand-purple" aria-hidden="true" />
+          <span>{site.address.line1}, {site.address.line2}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <Clock class="mt-0.5 size-4 shrink-0 text-brand-purple" aria-hidden="true" />
+          <span>
+            {site.hours.map((row) => `${row.days}: ${row.hours}`).join(" · ")}
+          </span>
+        </li>
+      </ul>
+
+      <div class="grid gap-2 sm:grid-cols-2">
+        <a href={telHref} class="btn btn-outline-dark">
+          <Phone class="size-4" aria-hidden="true" />
+          {site.phone.display}
+        </a>
+        <a
+          href={waHref}
+          target={isWhatsappConfigured ? "_blank" : undefined}
+          rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+          class="btn btn-primary"
+        >
+          <WhatsAppIcon class="size-4" />
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        {
+          site.social.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              class="grid size-9 place-items-center rounded-md bg-brand-paper text-brand-purple transition-colors hover:bg-brand-purple hover:text-white"
+            >
+              <SocialIcon icon={social.icon} class="size-4" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #site-header.is-scrolled {
+    box-shadow: 0 14px 40px -30px rgb(31 27 29 / 0.6);
+  }
+
+  #menu-toggle .icon-close {
+    display: none;
+  }
+
+  #menu-toggle[aria-expanded="true"] .icon-menu {
+    display: none;
+  }
+
+  #menu-toggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const header = document.getElementById("site-header");
+
+  if (toggle && menu) {
+    const pageContent = document.querySelectorAll<HTMLElement>("main, footer");
+
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+      pageContent.forEach((element) => element.toggleAttribute("inert", open));
+
+      if (open) {
+        menu.querySelector<HTMLElement>("a")?.focus();
+      } else if (restoreFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false, false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+      }
+    });
+
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false, false);
+    });
+  }
+
+  if (header) {
+    const updateHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
+</script>

@@ -1,0 +1,75 @@
+---
+import { Picture } from "astro:assets";
+import { ArrowDown, ArrowUpRight } from "@lucide/astro";
+import heroImage from "../assets/images/portfolio-textile-1.jpg";
+import { sectionLink } from "../data/site";
+
+const pathname = Astro.url.pathname;
+---
+
+<section id="acasa" class="bg-brand-paper pb-4 pt-3 sm:pb-5 sm:pt-4">
+  <div class="container-shell">
+    <div
+      class="relative isolate min-h-[520px] overflow-hidden rounded-lg bg-brand-ink sm:min-h-[580px] lg:min-h-[630px]"
+    >
+      <Picture
+        src={heroImage}
+        formats={["avif", "webp"]}
+        widths={[640, 960, 1400, 1920]}
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        alt="Tricouri verzi pe umerașe, pregătite pentru personalizare"
+        class="absolute inset-0 -z-20 size-full object-cover object-center"
+      />
+
+      <div
+        class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-purple-deep/20 via-brand-purple-deep/10 to-brand-purple-deep/90"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div
+        class="pointer-events-none absolute inset-0 z-0 flex items-start justify-center overflow-hidden px-4 pt-14 xl:items-center xl:pt-0"
+        aria-hidden="true"
+      >
+        <p class="hero-outline text-white/40 opacity-40 xl:opacity-90">
+          <span class="block">print</span>
+          <span class="block">graphics</span>
+        </p>
+      </div>
+
+      <div
+        class="relative z-10 flex min-h-[520px] flex-col justify-end px-5 pb-6 pt-24 sm:min-h-[580px] sm:px-8 sm:pb-8 lg:min-h-[630px] lg:px-12 lg:pb-10"
+      >
+        <div class="max-w-3xl">
+          <p class="eyebrow text-brand-yellow">Din 2004 · Bacău</p>
+          <h1
+            class="mt-4 text-[clamp(2.1rem,4.7vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-white"
+          >
+            Transformăm ideile tale în{" "}
+            <span class="text-brand-yellow">produse vizibile.</span>
+          </h1>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+            Servicii de printare, personalizare și publicitate pentru afaceri și
+            persoane fizice.
+          </p>
+          <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <a href={sectionLink(pathname, "contact")} class="btn btn-yellow">
+              Cere ofertă
+              <ArrowUpRight class="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={sectionLink(pathname, "servicii")}
+              class="link-arrow text-sm text-white/80 hover:text-white"
+            >
+              Descoperă serviciile
+              <ArrowDown class="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

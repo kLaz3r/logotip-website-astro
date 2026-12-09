@@ -1,0 +1,21 @@
+{
+  "name": "Logotip — print & graphics",
+  "short_name": "Logotip",
+  "description": "Servicii de printare, personalizare și publicitate.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#4C155C",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

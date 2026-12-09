@@ -1,0 +1,117 @@
+---
+import { ArrowUpRight, Asterisk, MapPin, Phone } from "@lucide/astro";
+import SectionLabel from "./SectionLabel.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import {
+  isPhoneConfigured,
+  isWhatsappConfigured,
+  phoneLink,
+  sectionLink,
+  site,
+  whatsappLink,
+} from "../data/site";
+
+const pathname = Astro.url.pathname;
+const locationHref = sectionLink(pathname, "locatie");
+const waHref = whatsappLink() ?? locationHref;
+const telHref = phoneLink() ?? locationHref;
+---
+
+<section
+  id="contact"
+  class="relative overflow-hidden bg-brand-yellow text-brand-purple"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="pattern-dots absolute right-0 top-0 h-full w-2/5 text-brand-purple/[0.09]"></div>
+    <div
+      class="absolute -bottom-36 -left-24 size-80 rounded-full border-[40px] border-brand-orange/30"
+    >
+    </div>
+    <Asterisk
+      class="absolute right-[6%] top-10 hidden size-20 rotate-12 text-brand-teal/25 lg:block"
+      stroke-width={2}
+    />
+  </div>
+
+  <div class="container-shell section-pad relative">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="reveal lg:col-span-7 xl:col-span-8">
+        <SectionLabel label="Hai să vorbim" class="text-brand-purple/60" />
+        <h2
+          class="mt-5 max-w-[12ch] text-[clamp(2.8rem,6.6vw,5.8rem)] font-extrabold leading-[0.92] tracking-[-0.06em]"
+        >
+          Ai un proiect în minte?
+        </h2>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-brand-purple/75 sm:text-lg">
+          Spune-ne ce ai nevoie și te ajutăm să găsești soluția potrivită.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={waHref}
+            target={isWhatsappConfigured ? "_blank" : undefined}
+            rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+            class="btn btn-primary min-h-14 px-7"
+          >
+            <WhatsAppIcon class="size-5" />
+            Contactează-ne pe WhatsApp
+            <ArrowUpRight class="size-4" aria-hidden="true" />
+          </a>
+          <a href={telHref} class="btn btn-white min-h-14 px-7">
+            <Phone class="size-4" aria-hidden="true" />
+            Sună-ne
+          </a>
+        </div>
+
+        <p
+          class="mt-5 text-xs leading-relaxed text-brand-purple/70"
+        >
+          {
+            isPhoneConfigured || isWhatsappConfigured
+              ? "Alege canalul preferat. Ne găsești și la magazin."
+              : "Datele de telefon și WhatsApp sunt în curs de actualizare. Le găsești în secțiunea de locație."
+          }
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-brand-purple/15 pt-5 text-sm font-semibold text-brand-purple/75">
+          <a href={telHref} class="inline-flex items-center gap-2 hover:text-brand-purple">
+            <Phone class="size-4" aria-hidden="true" />
+            {site.phone.display}
+          </a>
+          <a href={locationHref} class="inline-flex items-center gap-2 hover:text-brand-purple">
+            <MapPin class="size-4" aria-hidden="true" />
+            {site.address.line1}, {site.address.line2}
+          </a>
+        </div>
+      </div>
+
+      <div class="hidden lg:col-span-5 lg:block xl:col-span-4" aria-hidden="true">
+        <div
+          class="relative mx-auto aspect-square w-full max-w-[390px] rounded-xl bg-brand-purple p-8 text-white shadow-[0_30px_70px_-28px_rgb(76_21_92/0.6)]"
+        >
+          <div class="absolute inset-4 rounded-lg border border-white/15"></div>
+          <div class="relative flex h-full flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-brand-yellow">
+                <span class="size-1.5 rounded-full bg-brand-yellow"></span>
+                Print &amp; graphics
+              </span>
+              <Asterisk class="size-10 text-brand-yellow" stroke-width={2.2} />
+            </div>
+            <p class="max-w-[11ch] text-3xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-4xl">
+              Ideile bune merită puse în practică.
+            </p>
+            <div class="flex items-center justify-between border-t border-white/15 pt-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/50">
+                Din 2004
+              </span>
+              <span class="grid size-10 place-items-center rounded-full bg-brand-yellow text-brand-purple">
+                <ArrowUpRight class="size-5" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
