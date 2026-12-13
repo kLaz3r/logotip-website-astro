@@ -1,0 +1,33 @@
+Acasă - Hero: scenă stilizată pe masă cu 5-6 produse (tricou, șapcă, carnet, invitație, cană, rolă de autocolant); orizontal, spațiu liber jos-stânga pentru text
+Acasă - Despre: interiorul magazinului cu personal și rafturi cu produse; orizontal
+Acasă - Despre detaliu: mâini la presa termică sau la mașina de brodat; orizontal
+Acasă - Despre detaliu: raft cu produse finite; pătrat
+Acasă - Fațada magazinului cu sigla Logotip; orizontal
+Acasă - Interior magazin: tejghea de consultanță cu mostre; orizontal
+Acasă - Fundal secțiune contact: textură lată de atelier (hârtie, autocolant, textil, unelte); orizontal, contrast redus
+Servicii - Card Print: imprimantă sau plotter de format mare în timpul tipăririi; vertical + orizontal
+Servicii - Card Textile: cap de brodat care coase un logo pe material; vertical + orizontal
+Servicii - Card Invitații: set de invitații aranjat plat (invitație, plic, panglică, sigiliu de ceară, meniu); vertical + orizontal
+Servicii - Card Cadouri: cutie cadou cu carnet gravat, cană sau cadou pentru bebeluși; vertical + orizontal
+Servicii - Card Promoționale: obiecte promoționale cu logo aranjate (șepci, genți, căni, pixuri, sticle); vertical + orizontal
+Servicii - Card Cupe/Medalii/Trofee: cupe, medalii și plachetă aranjate; vertical + banner lat
+Servicii - Card Tablouri canvas: tablou canvas pe perete de living; vertical + banner lat
+Servicii - Card Sisteme de afișare: roll-up/pop-up plus plăcuță de ușă sau semnalistică de orientare; vertical + banner lat
+Servicii - Card Colantări: mâini care aplică autocolant pe vitrină sau dubă colantată; vertical + banner lat
+Servicii - Card Creație grafică: birou cu schițe, mostre de culoare și monitor cu un logo; vertical + banner lat
+Servicii - Card Alte servicii: setup foto/finisare sau unelte de atelier; vertical + banner lat
+Portofoliu - Banner sau mesh de mari dimensiuni pe o clădire/la un eveniment; vertical
+Portofoliu - Roll-up la un eveniment sau în recepție; vertical
+Portofoliu - Plăcuțe de ușă și semnalistică de orientare la birou; vertical
+Portofoliu - Panou de șantier sau stickere de atenționare; orizontal
+Portofoliu - Grafică pe vitrina magazinului; vertical
+Portofoliu - Dubă colantată sau branding auto; orizontal
+Portofoliu - Cupe, medalii și plachete pentru o competiție; vertical
+Portofoliu - Tablou canvas într-un interior amenajat; vertical
+Portofoliu - Detaliu invitație cu sigiliu de ceară și caligrafie; vertical
+Portofoliu - Meniuri și table tent-uri pe o masă aranjată; vertical
+Portofoliu - Set cadou corporate: carnet, pix, cutie cu brand; vertical
+Portofoliu - Echipa reală purtând echipament de lucru personalizat; orizontal
+Detaliu - Comandă împachetată: cutie kraft, hârtie velină, sticker cu brand
+Detaliu - Portret proprietar sau echipă la tejghea
+Detaliu - Macro texturi: hârtie, țesătură, autocolant (3 cadre)
