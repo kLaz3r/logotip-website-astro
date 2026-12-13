@@ -2,7 +2,7 @@
 import { ArrowUpRight } from "@lucide/astro";
 import ServiceCard from "./ServiceCard.astro";
 import { services } from "../data/services";
-import { contactFallback, sectionLink } from "../data/site";
+import { contactFallback } from "../data/site";
 
 const pathname = Astro.url.pathname;
 const fallbackHref = contactFallback(pathname);
@@ -42,7 +42,7 @@ const gridClasses: Record<string, string> = {
 >
   <div class="container-shell">
     <a
-      href={sectionLink(pathname, "despre")}
+      href="/despre/"
       class="group mb-2.5 flex h-14 items-center justify-between gap-4 rounded-lg bg-brand-purple px-5 text-white transition-colors hover:bg-brand-purple-deep sm:px-6"
     >
       <span class="text-sm font-extrabold uppercase tracking-[0.06em] sm:text-base">

@@ -1,0 +1,9 @@
+# Original design references and the font archive are not needed by the build.
+images/
+gontserrat.zip
+.screenshots/
+
+# Local-only artifacts
+*.log
+.env
+.env.*

@@ -1,0 +1,28 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Portfolio from "../components/Portfolio.astro";
+import { pageSeo } from "../data/seo";
+import { portfolioItems } from "../data/portfolio";
+
+const seo = pageSeo.portofoliu;
+---
+
+<MainLayout title={seo.title} description={seo.description}>
+  <PageHero
+    eyebrow="Portofoliu"
+    title="Portofoliu Logotip."
+    description={`O selecție de ${portfolioItems.length} lucrări realizate în atelierul Logotip: textile personalizate, cadouri, obiecte promoționale, invitații și ștampile.`}
+  >
+    <a href="/contact/" class="btn btn-yellow">
+      Povestește-ne despre proiect
+      <ArrowUpRight class="size-4" aria-hidden="true" />
+    </a>
+    <a href="/servicii/" class="btn btn-outline-light">
+      Vezi serviciile
+    </a>
+  </PageHero>
+
+  <Portfolio />
+</MainLayout>

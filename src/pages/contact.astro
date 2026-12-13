@@ -1,0 +1,199 @@
+---
+import { ArrowUpRight, Clock, MapPin, Phone } from "@lucide/astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Location from "../components/Location.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { pageSeo } from "../data/seo";
+import {
+  isWhatsappConfigured,
+  phoneLink,
+  site,
+  whatsappLink,
+} from "../data/site";
+
+const seo = pageSeo.contact;
+const telHref = phoneLink() ?? "/contact/";
+const waHref =
+  whatsappLink("Salut! Aș dori mai multe informații despre serviciile Logotip.") ??
+  "/contact/";
+
+const faqs = [
+  {
+    question: "Unde se află Logotip?",
+    answer: `Logotip se află pe ${site.address.line1}, ${site.address.line2}. Linkul către Google Maps este disponibil mai jos.`,
+  },
+  {
+    question: "Care este programul de lucru?",
+    answer: site.hours.map((row) => `${row.days}: ${row.hours}`).join(". ") + ".",
+  },
+  {
+    question: "Cum pot cere o ofertă?",
+    answer:
+      "Ne poți suna la +40 730 098 615 sau ne poți scrie pe WhatsApp. Pentru o ofertă exactă, spune-ne ce produs sau serviciu te interesează, cantitatea, dimensiunile și termenul dorit.",
+  },
+  {
+    question: "Lucrați și cu persoane fizice?",
+    answer:
+      "Da. Lucrăm cu afaceri și persoane fizice, de la printuri și invitații la cadouri personalizate și materiale de firmă.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<MainLayout title={seo.title} description={seo.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <PageHero
+    eyebrow="Contact"
+    title="Contact Logotip Bacău."
+    description="Suntem la un telefon sau un mesaj distanță. Ne găsești în Bacău, pe Str. Libertății nr. 1, și în fiecare zi lucrătoare."
+  >
+    <a href={telHref} class="btn btn-yellow">
+      <Phone class="size-4" aria-hidden="true" />
+      {site.phone.display}
+    </a>
+    <a
+      href={waHref}
+      target={isWhatsappConfigured ? "_blank" : undefined}
+      rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+      class="btn btn-outline-light"
+    >
+      <WhatsAppIcon class="size-4" />
+      Scrie-ne pe WhatsApp
+    </a>
+  </PageHero>
+
+  <section class="bg-brand-paper section-pad" aria-labelledby="date-contact">
+    <div class="container-shell">
+      <div class="grid gap-4 md:grid-cols-3">
+        <a
+          href={telHref}
+          class="group rounded-xl bg-white p-6 ring-1 ring-inset ring-brand-ink/10 transition-shadow hover:shadow-card"
+        >
+          <span class="grid size-11 place-items-center rounded-full bg-brand-purple text-brand-yellow">
+            <Phone class="size-5" aria-hidden="true" />
+          </span>
+          <p class="mt-5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-ink/45">
+            Telefon
+          </p>
+          <p class="mt-2 text-xl font-extrabold tracking-[-0.03em] text-brand-purple">
+            {site.phone.display}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-brand-ink/55">
+            Sună-ne pentru o discuție rapidă despre proiect.
+          </p>
+        </a>
+
+        <a
+          href={waHref}
+          target={isWhatsappConfigured ? "_blank" : undefined}
+          rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
+          class="group rounded-xl bg-brand-teal p-6 text-white transition-shadow hover:shadow-card"
+        >
+          <span class="grid size-11 place-items-center rounded-full bg-white/10 text-brand-yellow">
+            <WhatsAppIcon class="size-5" />
+          </span>
+          <p class="mt-5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/50">
+            WhatsApp
+          </p>
+          <p class="mt-2 text-xl font-extrabold tracking-[-0.03em]">
+            {site.whatsapp.display}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-white/65">
+            Trimite-ne detalii, mostre sau întrebări.
+          </p>
+        </a>
+
+        <a
+          href={site.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-xl bg-brand-yellow p-6 text-brand-purple transition-shadow hover:shadow-card"
+        >
+          <span class="grid size-11 place-items-center rounded-full bg-brand-purple/10 text-brand-purple">
+            <MapPin class="size-5" aria-hidden="true" />
+          </span>
+          <p class="mt-5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-purple/50">
+            Adresă
+          </p>
+          <p class="mt-2 text-xl font-extrabold leading-tight tracking-[-0.03em]">
+            {site.address.line1}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-brand-purple/65">
+            {site.address.line2} · deschide în Google Maps
+          </p>
+        </a>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-3 rounded-xl bg-white p-5 ring-1 ring-inset ring-brand-ink/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div class="flex items-start gap-3">
+          <Clock class="mt-0.5 size-4 shrink-0 text-brand-purple" aria-hidden="true" />
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-ink/45">
+              Program
+            </p>
+            <p class="mt-1 text-sm font-semibold text-brand-ink/65">
+              {site.hours.map((row) => `${row.days}: ${row.hours}`).join(" · ")}
+            </p>
+          </div>
+        </div>
+        <a href="/servicii/" class="link-arrow shrink-0 text-brand-purple">
+          Vezi toate serviciile
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-paper section-pad pt-3" aria-labelledby="intrebari-frecvente">
+    <div class="container-shell">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="reveal lg:col-span-4">
+          <p class="eyebrow text-brand-teal">Bine de știut</p>
+          <h2
+            id="intrebari-frecvente"
+            class="mt-4 max-w-[12ch] text-[clamp(2rem,3.8vw,3.2rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-brand-purple"
+          >
+            Întrebări frecvente.
+          </h2>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-brand-ink/60">
+            Dacă nu găsești răspunsul aici, sună-ne sau scrie-ne pe WhatsApp.
+          </p>
+        </div>
+
+        <div class="reveal space-y-2.5 lg:col-span-8">
+          {
+            faqs.map((faq) => (
+              <details class="group rounded-xl bg-white p-5 ring-1 ring-inset ring-brand-ink/10 sm:p-6">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-brand-purple sm:text-base">
+                  {faq.question}
+                  <span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-paper text-brand-purple transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-brand-ink/60">
+                  {faq.answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Location />
+</MainLayout>

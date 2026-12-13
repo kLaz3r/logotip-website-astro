@@ -5,9 +5,19 @@
  * enables click-to-call, WhatsApp, the embedded map and LocalBusiness
  * structured data based on these values.
  */
+const sloganLines = [
+  "Niciun PROIECT, prea mic,",
+  "niciun PRINT prea mare.",
+] as const;
+
 export const site = {
   name: "Logotip",
+  legalName: "Logotip Copy Center S.R.L.",
   tagline: "print & graphics",
+  /** Brand slogan, split into its two display lines. */
+  sloganLines,
+  /** The same slogan on one line, used in metadata. */
+  slogan: sloganLines.join(" "),
   description:
     "Servicii de printare, personalizare și publicitate în Bacău, pentru afaceri și persoane fizice.",
   foundedYear: 2004,
@@ -56,6 +66,12 @@ export const site = {
     privacy: "/politica-de-confidentialitate/",
     cookies: "/politica-de-cookies/",
   },
+
+  analytics: {
+    // Add the GA4 measurement ID (G-XXXXXXXXXX) before launch. The legacy
+    // Universal Analytics property (UA-76167400-1) no longer collects data.
+    ga4MeasurementId: "",
+  },
 } as const;
 
 export const DEFAULT_WHATSAPP_MESSAGE =
@@ -88,10 +104,10 @@ export function phoneLink(): string | null {
 
 /**
  * Keeps calls to action useful before the owner supplies contact details:
- * they lead visitors to the contact section instead of a dead link.
+ * they lead visitors to the contact section or the dedicated contact page.
  */
 export function contactFallback(pathname: string): string {
-  return pathname === "/" ? "#contact" : "/#contact";
+  return pathname === "/" ? "#contact" : "/contact/";
 }
 
 export function sectionLink(pathname: string, id: string): string {

@@ -8,23 +8,20 @@ import {
   isPhoneConfigured,
   isWhatsappConfigured,
   phoneLink,
-  sectionLink,
   site,
   whatsappLink,
 } from "../data/site";
 
-const pathname = Astro.url.pathname;
-const isHome = pathname === "/";
-const contactHref = contactFallback(pathname);
+const contactHref = contactFallback(Astro.url.pathname);
 const telHref = phoneLink() ?? contactHref;
 const waHref = whatsappLink() ?? contactHref;
 
 const navItems = [
-  { label: "Acasă", href: isHome ? "#acasa" : "/" },
-  { label: "Servicii", href: sectionLink(pathname, "servicii") },
-  { label: "Despre noi", href: sectionLink(pathname, "despre") },
-  { label: "Portofoliu", href: sectionLink(pathname, "portofoliu") },
-  { label: "Contact", href: sectionLink(pathname, "contact") },
+  { label: "Acasă", href: Astro.url.pathname === "/" ? "#acasa" : "/" },
+  { label: "Servicii", href: "/servicii/" },
+  { label: "Despre noi", href: "/despre/" },
+  { label: "Portofoliu", href: "/portofoliu/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const hoursLine = site.hours
@@ -52,39 +49,20 @@ const hoursLine = site.hours
         </span>
       </div>
 
-      <div class="flex shrink-0 items-center gap-5">
-        <a
-          href={telHref}
-          class="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-brand-purple"
-        >
-          <Phone class="size-3.5 text-brand-purple" aria-hidden="true" />
-          {site.phone.display}
-        </a>
-        <a
-          href={waHref}
-          target={isWhatsappConfigured ? "_blank" : undefined}
-          rel={isWhatsappConfigured ? "noopener noreferrer" : undefined}
-          class="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-brand-purple"
-        >
-          <WhatsAppIcon class="size-3.5 text-brand-teal" />
-          WhatsApp
-        </a>
-        <span class="h-4 w-px bg-brand-ink/10" aria-hidden="true"></span>
-        <div class="flex items-center gap-1">
-          {
-            site.social.map((social) => (
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                class="grid size-7 place-items-center rounded-full bg-brand-paper text-brand-purple transition-colors hover:bg-brand-purple hover:text-white"
-              >
-                <SocialIcon icon={social.icon} class="size-3.5" />
-              </a>
-            ))
-          }
-        </div>
+      <div class="flex shrink-0 items-center gap-1">
+        {
+          site.social.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              class="grid size-7 place-items-center rounded-full bg-brand-paper text-brand-purple transition-colors hover:bg-brand-purple hover:text-white"
+            >
+              <SocialIcon icon={social.icon} class="size-3.5" />
+            </a>
+          ))
+        }
       </div>
   </div>
 </div>

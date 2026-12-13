@@ -6,6 +6,7 @@ import ServiceFeature from "../../components/ServiceFeature.astro";
 import ServiceIcon from "../../components/ServiceIcon.astro";
 import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 import { services, type Service } from "../../data/services";
+import { serviceSeo } from "../../data/seo";
 import {
   contactFallback,
   phoneLink,
@@ -26,11 +27,12 @@ interface Props {
 }
 
 const { service } = Astro.props;
+const seo = serviceSeo[service.slug];
 const pathname = Astro.url.pathname;
 const fallbackHref = contactFallback(pathname);
 const waHref = whatsappLink(serviceWhatsappMessage(service.title)) ?? fallbackHref;
 const telHref = phoneLink() ?? fallbackHref;
-const siteUrl = Astro.site ?? new URL("https://logotip.example");
+const siteUrl = Astro.site ?? new URL("https://www.logotip.ro");
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 
 const socialProfiles = site.social.map((profile) => profile.href);
@@ -54,8 +56,8 @@ const structuredData = {
 ---
 
 <MainLayout
-  title={`${service.title} în Bacău | Logotip`}
-  description={service.description}
+  title={seo?.title ?? `${service.title} în Bacău | Logotip`}
+  description={seo?.description ?? service.description}
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
@@ -98,7 +100,7 @@ const structuredData = {
           <h1
             class="service-hero-title mt-4 max-w-[17ch] break-words text-[clamp(2.1rem,4.8vw,4.4rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] text-white"
           >
-            {service.title}
+            {seo?.h1 ?? service.title}
           </h1>
         </div>
       </div>
@@ -111,7 +113,7 @@ const structuredData = {
         <p class="text-sm leading-relaxed text-brand-ink/65 sm:text-base">
           {service.description}
         </p>
-        <a href="/#servicii" class="link-arrow mt-5 text-brand-purple">
+        <a href="/servicii/" class="link-arrow mt-5 text-brand-purple">
           <ArrowLeft class="size-4" aria-hidden="true" />
           Toate serviciile
         </a>
@@ -183,7 +185,7 @@ const structuredData = {
       </div>
 
       <div class="mt-5 flex justify-center">
-        <a href="/#servicii" class="link-arrow text-brand-purple">
+        <a href="/servicii/" class="link-arrow text-brand-purple">
           Toate serviciile
           <ArrowRight class="size-4" aria-hidden="true" />
         </a>

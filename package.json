@@ -4,15 +4,20 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.23.4"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "astro dev --host",
     "start": "astro dev",
     "build": "astro build",
+    "prebuild": "npm run redirects",
+    "postbuild": "node scripts/cleanup-vercel-output.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "prepare-images": "node scripts/prepare-images.mjs"
+    "prepare-images": "node scripts/prepare-images.mjs",
+    "redirects": "node scripts/generate-redirect-configs.mjs",
+    "verify:redirects": "node scripts/verify-legacy-redirects.mjs",
+    "verify:vercel": "node scripts/validate-vercel-config.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

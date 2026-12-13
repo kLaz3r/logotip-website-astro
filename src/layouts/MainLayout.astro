@@ -23,10 +23,12 @@ const {
   noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://logotip.example");
+const siteUrl = Astro.site ?? new URL("https://www.logotip.ro");
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const ogImageURL = new URL(image, siteUrl);
 const isBusinessInfoReady = isAddressConfigured && isPhoneConfigured;
+const isVercelPreview = process.env.VERCEL_ENV === "preview";
+const shouldNoindex = noindex || isVercelPreview;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -42,12 +44,16 @@ const jsonLd = {
     ...(isBusinessInfoReady
       ? [
           {
-            "@type": ["LocalBusiness", "PrintShop"],
+            "@type": "LocalBusiness",
             "@id": new URL("/#business", siteUrl).toString(),
             name: site.name,
+            legalName: site.legalName,
             description: site.description,
+            slogan: site.slogan,
             url: new URL("/", siteUrl).toString(),
             image: ogImageURL.toString(),
+            logo: new URL("/icon-512.png", siteUrl).toString(),
+            areaServed: "Bacău",
             telephone: site.phone.e164,
             hasMap: site.mapsUrl,
             sameAs: site.social.map((profile) => profile.href),
@@ -92,7 +98,11 @@ const jsonLd = {
       type="font/woff2"
       crossorigin
     />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      name="google-site-verification"
+      content="_rPsRxqUdoA8q23M_9Khaxah_8HimCXzLFEY2c3FPT8"
+    />
+    {shouldNoindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ro_RO" />
@@ -111,11 +121,27 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    {/*
-      Analytics: add the Google Analytics 4 snippet only after the measurement
-      ID is provided. Google Search Console verification goes here as well.
-      No tracking IDs are included in the initial version.
-    */}
+    {
+      site.analytics.ga4MeasurementId && (
+        <>
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4MeasurementId}`}
+          />
+          <script
+            is:inline
+            define:vars={{ ga4MeasurementId: site.analytics.ga4MeasurementId }}
+          >
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              window.dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", ga4MeasurementId);
+          </script>
+        </>
+      )
+    }
   </head>
   <body class="bg-brand-paper text-brand-ink antialiased">
     <a

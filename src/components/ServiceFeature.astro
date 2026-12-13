@@ -10,6 +10,13 @@ interface Props {
 
 const { group, index } = Astro.props;
 
+const anchor = group.title
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-+|-+$/g, "");
+
 const fallbackTones = ["yellow", "teal", "orange", "purple"] as const;
 const tone = group.tone ?? fallbackTones[index % fallbackTones.length];
 
@@ -51,7 +58,7 @@ const isReversed = index % 2 === 1;
 
 {
   isFeature ? (
-    <section class="container-shell py-4 sm:py-6">
+    <section id={anchor} class="container-shell py-4 sm:py-6">
       <div class:list={["rounded-2xl px-6 py-8 sm:px-9 sm:py-10", style.panel]}>
         <div class="grid items-start gap-7 lg:grid-cols-12 lg:gap-10">
           <div class:list={["lg:col-span-6", isReversed ? "lg:order-2" : "lg:order-1"]}>
@@ -113,7 +120,7 @@ const isReversed = index % 2 === 1;
       </div>
     </section>
   ) : (
-    <section class="container-shell py-7 sm:py-9">
+    <section id={anchor} class="container-shell py-7 sm:py-9">
       <div class="mx-auto max-w-3xl text-center">
         <h2 class="break-words text-xl font-extrabold uppercase tracking-[0.01em] text-brand-purple sm:text-2xl">
           {group.title}

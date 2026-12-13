@@ -6,9 +6,6 @@ import {
   portfolioCategories,
   portfolioItems,
 } from "../data/portfolio";
-import { sectionLink } from "../data/site";
-
-const pathname = Astro.url.pathname;
 
 const items = await Promise.all(
   portfolioItems.map(async (item) => {
@@ -125,7 +122,7 @@ const items = await Promise.all(
       <p class="max-w-2xl text-sm leading-relaxed text-brand-ink/55">
         Fiecare lucrare pornește de la o idee. Hai să o punem în practică pe a ta.
       </p>
-      <a href={sectionLink(pathname, "contact")} class="link-arrow shrink-0 text-brand-purple">
+      <a href="/contact/" class="link-arrow shrink-0 text-brand-purple">
         Povestește-ne despre proiect
         <ArrowUpRight class="size-4" aria-hidden="true" />
       </a>

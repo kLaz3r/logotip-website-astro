@@ -91,7 +91,7 @@ export const services: Service[] = [
       {
         title: "Identitate de firmă",
         description:
-          "Materiale pentru prezența ta profesională: de la cărți de vizită și ecusoane la mape de prezentare, cataloage și tipizate.",
+          "Materiale pentru prezența ta profesională: de la cărți de vizită și ecusoane la mape de prezentare, cataloage, tipizate și tipizate autocopiative.",
         items: [
           "Cărți de vizită",
           "Ecusoane",
@@ -104,11 +104,24 @@ export const services: Service[] = [
           "Wobblere",
           "Postere / afișe",
           "Tipizate",
+          "Tipizate autocopiative",
           "Etichete",
         ],
         image: identityImage,
         imageAlt: "Papetărie și materiale de identitate vizuală",
         tone: "yellow",
+      },
+      {
+        title: "Tipizate personalizate",
+        description:
+          "Tipizate personalizate pe hârtie autocopiativă, alb-negru sau color, cu sigla companiei, pentru nevoile administrative ale afacerii tale.",
+        items: [
+          "Tipizate autocopiative",
+          "Tipizate alb-negru sau color",
+          "Tipizate cu sigla companiei",
+        ],
+        tone: "teal",
+        visualIcon: "printer",
       },
       {
         title: "Publicații și documente",
@@ -131,6 +144,7 @@ export const services: Service[] = [
         description:
           "Bannere, mesh-uri, autocolant și printuri de mari dimensiuni pentru interior și exterior, adaptate suprafeței proiectului tău.",
         items: [
+          "Print A0+ până la 1100 mm lățime",
           "Print pe material",
           "Autocolant",
           "Postere de mari dimensiuni",
@@ -148,7 +162,12 @@ export const services: Service[] = [
         title: "Scanare și finisare",
         description:
           "Scanare, arhivare electronică și finisaje care completează proiectul tău de print.",
-        items: ["Scanare", "Arhivare electronică", "Servicii de finisare"],
+        items: [
+          "Scanare format mare A0+",
+          "Scanare la 200–600 dpi",
+          "Arhivare electronică",
+          "Servicii de finisare",
+        ],
       },
       {
         title: "HORECA",
@@ -356,11 +375,18 @@ export const services: Service[] = [
       {
         title: "Ștampile",
         description:
-          "Ștampile de firmă, dată sau semnătură, realizate cu modele clare și funcționale.",
+          "Ștampile de firmă, dată sau semnătură, inclusiv modele Colop și Trodat, ștampile ecologice, portabile și cu set de litere.",
         items: [
           "Ștampile de firmă",
           "Ștampile de dată",
           "Ștampile de semnătură",
+          "Ștampile Colop și Trodat",
+          "Ștampile ecologice",
+          "Ștampile portabile",
+          "Ștampile cu set de litere",
+          "Cifre și datiere manuale",
+          "Pixuri și stilouri cu ștampilă",
+          "Clinge pentru embosare",
           "Modele personalizate",
         ],
         image: stampImage2,
@@ -433,8 +459,11 @@ export const services: Service[] = [
         description:
           "Rame click și sisteme de expunere pentru postere, ușor de schimbat și potrivite pentru spații comerciale sau birouri.",
         items: [
-          "Rame click",
-          "Sisteme de expunere pentru postere cu ramă click",
+          "Rame click 20–45 mm",
+          "Rame click securizate",
+          "Holdere și suporturi pentru afișe",
+          "Panouri magnetice, plută și write-on board",
+          "Rame stretch și poster clamp",
         ],
         tone: "orange",
         visualIcon: "frame",
@@ -466,6 +495,11 @@ export const services: Service[] = [
           "Standuri și pop-up de prezentare",
           "Sisteme de expunere tip roll-up",
           "Sistem pliabil pentru afișaj tip people stopper",
+          "Display-uri meniu",
+          "Panouri info stand",
+          "Panouri stradale tip A",
+          "Suporturi pentru broșuri",
+          "Suporturi pentru pliante",
           "Sisteme de expunere de dimensiuni mici",
         ],
       },
@@ -551,6 +585,19 @@ export const services: Service[] = [
         ],
         tone: "purple",
         visualIcon: "sparkles",
+      },
+      {
+        title: "Elevi și studenți",
+        description:
+          "Servicii pentru elevi, studenți și profesori: print cursuri, copertare lucrări, plastifiere, indosariere și print planșe.",
+        items: [
+          "Print cursuri, cărți și manuale",
+          "Copertare lucrări de atestat, licență și doctorat",
+          "Plastifiere și indosariere",
+          "Print planșe, hărți și diplome",
+        ],
+        tone: "teal",
+        visualIcon: "printer",
       },
     ],
   },

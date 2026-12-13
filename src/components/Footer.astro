@@ -7,15 +7,12 @@ import {
   contactFallback,
   isWhatsappConfigured,
   phoneLink,
-  sectionLink,
   site,
   whatsappLink,
 } from "../data/site";
 import { services } from "../data/services";
 
-const pathname = Astro.url.pathname;
-const isHome = pathname === "/";
-const contactHref = contactFallback(pathname);
+const contactHref = contactFallback(Astro.url.pathname);
 const telHref = phoneLink() ?? contactHref;
 const waHref = whatsappLink() ?? contactHref;
 const year = new Date().getFullYear();
@@ -41,10 +38,16 @@ const footerServices = services.slice(0, 6);
           Print, personalizare și publicitate în Bacău, din 2004. Un laborator
           de idei pentru afaceri și persoane fizice.
         </p>
-        <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.15em] text-brand-yellow">
-          <span class="size-1.5 rounded-full bg-brand-yellow"></span>
-          Pasiune pentru imagine &amp; culoare
-        </div>
+        <p
+          class="mt-5 inline-flex max-w-full items-start gap-2 rounded-lg bg-white/[0.07] px-3 py-2 text-[11px] font-extrabold leading-snug tracking-[0.01em] text-brand-yellow"
+        >
+          <span class="mt-1 size-1.5 shrink-0 rounded-full bg-brand-yellow"></span>
+          <span>
+            {site.sloganLines.map((line) => (
+              <span class="block">{line}</span>
+            ))}
+          </span>
+        </p>
 
         <div class="mt-6">
           {
@@ -94,7 +97,7 @@ const footerServices = services.slice(0, 6);
           }
           <li class="pt-1">
             <a
-              href={sectionLink(pathname, "servicii")}
+              href="/servicii/"
               class="link-arrow text-brand-yellow"
             >
               Toate serviciile
@@ -111,33 +114,45 @@ const footerServices = services.slice(0, 6);
         <ul class="mt-5 space-y-2.5">
           <li>
             <a
-              href={isHome ? "#acasa" : "/"}
+              href="/"
               class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >Acasă</a>
           </li>
           <li>
             <a
-              href={sectionLink(pathname, "despre")}
+              href="/despre/"
               class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >Despre noi</a>
           </li>
           <li>
             <a
-              href={sectionLink(pathname, "portofoliu")}
+              href="/portofoliu/"
               class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >Portofoliu</a>
           </li>
           <li>
             <a
-              href={sectionLink(pathname, "contact")}
+              href="/contact/"
               class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >Contact</a>
           </li>
           <li>
             <a
-              href={sectionLink(pathname, "locatie")}
+              href="/contact/#locatie"
               class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >Locație</a>
+          </li>
+          <li>
+            <a
+              href="/texte/"
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Texte invitații</a>
+          </li>
+          <li>
+            <a
+              href="/comunicat-de-presa/"
+              class="text-sm font-semibold text-white/60 transition-colors hover:text-white"
+            >Comunicat de presă</a>
           </li>
         </ul>
       </div>
@@ -186,7 +201,7 @@ const footerServices = services.slice(0, 6);
     </div>
 
     <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} Logotip. Toate drepturile rezervate.</p>
+      <p>© {year} {site.legalName}. Toate drepturile rezervate.</p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
         <a href={site.legal.privacy} class="transition-colors hover:text-white/70">
           Politica de confidențialitate

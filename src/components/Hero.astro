@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import { ArrowDown, ArrowUpRight } from "@lucide/astro";
 import heroImage from "../assets/images/portfolio-textile-1.jpg";
-import { sectionLink } from "../data/site";
+import { sectionLink, site } from "../data/site";
 
 const pathname = Astro.url.pathname;
 ---
@@ -48,12 +48,19 @@ const pathname = Astro.url.pathname;
           <h1
             class="mt-4 text-[clamp(2.1rem,4.7vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.05em] text-white"
           >
-            Transformăm ideile tale în{" "}
-            <span class="text-brand-yellow">produse vizibile.</span>
+            Print, personalizare și publicitate în{" "}
+            <span class="text-brand-yellow">Bacău.</span>
           </h1>
-          <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Servicii de printare, personalizare și publicitate pentru afaceri și
-            persoane fizice.
+          <p class="mt-4 text-base font-extrabold leading-snug text-white sm:text-lg">
+            {
+              site.sloganLines.map((line) => (
+                <span class="block">{line}</span>
+              ))
+            }
+          </p>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+            Transformăm ideile tale în produse vizibile, din 2004. Pentru
+            afaceri și persoane fizice.
           </p>
           <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <a href={sectionLink(pathname, "contact")} class="btn btn-yellow">

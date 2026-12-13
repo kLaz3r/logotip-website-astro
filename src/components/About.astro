@@ -1,8 +1,5 @@
 ---
 import { ArrowRight } from "@lucide/astro";
-import { sectionLink } from "../data/site";
-
-const pathname = Astro.url.pathname;
 
 const values = [
   "Experiență",
@@ -60,7 +57,7 @@ const values = [
       </ul>
 
       <a
-        href={sectionLink(pathname, "portofoliu")}
+        href="/portofoliu/"
         class="link-arrow mt-8 text-brand-purple"
       >
         Descoperă portofoliul

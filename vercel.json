@@ -1,0 +1,6217 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/_astro/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/imprimare-scanare-copiere/",
+      "destination": "/servicii/print-copiere-scanare/",
+      "statusCode": 301
+    },
+    {
+      "source": "/imprimare-scanare-copiere",
+      "destination": "/servicii/print-copiere-scanare/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stampile/",
+      "destination": "/servicii/stampile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/stampile",
+      "destination": "/servicii/stampile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tablouri-canvas/",
+      "destination": "/servicii/tablouri-canvas-postere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tablouri-canvas",
+      "destination": "/servicii/tablouri-canvas-postere/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prelucrare-grafica/",
+      "destination": "/servicii/creatie-grafica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prelucrare-grafica",
+      "destination": "/servicii/creatie-grafica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicii-aditionale/",
+      "destination": "/servicii/alte-servicii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicii-aditionale",
+      "destination": "/servicii/alte-servicii/",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicii-aditionale/elevi-studenti/",
+      "destination": "/servicii/alte-servicii/#elevi-si-studenti",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicii-aditionale/elevi-studenti",
+      "destination": "/servicii/alte-servicii/#elevi-si-studenti",
+      "statusCode": 301
+    },
+    {
+      "source": "/tipizate-personalizate-pe-hartie-autocopiativa/",
+      "destination": "/servicii/print-copiere-scanare/#tipizate-personalizate",
+      "statusCode": 301
+    },
+    {
+      "source": "/tipizate-personalizate-pe-hartie-autocopiativa",
+      "destination": "/servicii/print-copiere-scanare/#tipizate-personalizate",
+      "statusCode": 301
+    },
+    {
+      "source": "/obiecte-promotionale-si-cadouri-personalizate/",
+      "destination": "/servicii/promotionale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/obiecte-promotionale-si-cadouri-personalizate",
+      "destination": "/servicii/promotionale/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cadouri-personalizate/",
+      "destination": "/servicii/cadouri-personalizate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cadouri-personalizate",
+      "destination": "/servicii/cadouri-personalizate/",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-si-accesorii-de-nunta-si-botez/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-si-accesorii-de-nunta-si-botez",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-botez/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-botez",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-botez",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-botez",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-emma-2017-2018/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-emma-2017-2018",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-clara-2016-2017/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-clara-2016-2017",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-alice/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/colectia-alice",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/total-happy/",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/total-happy",
+      "destination": "/servicii/invitatii-evenimente/#invitatii-de-nunta",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare",
+      "destination": "/servicii/sisteme-afisare-semnalistica/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/rame-click/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/rame-click",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/holdere/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/holdere",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/semnalistica/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/semnalistica",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/display-uri-meniu/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/display-uri-meniu",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri-info-stand/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri-info-stand",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri-stradale/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/panouri-stradale",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/suporti-brosuri/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/suporti-brosuri",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/suporti-pliante/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-de-afisare-informare-si-promovare/suporti-pliante",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/clientii-si-prietenii-nostri/",
+      "destination": "/portofoliu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/clientii-si-prietenii-nostri",
+      "destination": "/portofoliu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cod-invitatie/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cod-invitatie",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/attachment-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/attachment-sitemap2.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/author-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-1/",
+      "destination": "/texte/#text-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-1",
+      "destination": "/texte/#text-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-2/",
+      "destination": "/texte/#text-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-2",
+      "destination": "/texte/#text-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-3/",
+      "destination": "/texte/#text-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-3",
+      "destination": "/texte/#text-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-5/",
+      "destination": "/texte/#text-5",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-5",
+      "destination": "/texte/#text-5",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-6/",
+      "destination": "/texte/#text-6",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-6",
+      "destination": "/texte/#text-6",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-7/",
+      "destination": "/texte/#text-7",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-7",
+      "destination": "/texte/#text-7",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-8/",
+      "destination": "/texte/#text-8",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-8",
+      "destination": "/texte/#text-8",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-9/",
+      "destination": "/texte/#text-9",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-9",
+      "destination": "/texte/#text-9",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-11/",
+      "destination": "/texte/#text-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-11",
+      "destination": "/texte/#text-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-10/",
+      "destination": "/texte/#text-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-10",
+      "destination": "/texte/#text-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-4/",
+      "destination": "/texte/#text-4",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-4",
+      "destination": "/texte/#text-4",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-12/",
+      "destination": "/texte/#text-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-12",
+      "destination": "/texte/#text-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-13/",
+      "destination": "/texte/#text-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-13",
+      "destination": "/texte/#text-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-14/",
+      "destination": "/texte/#text-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-14",
+      "destination": "/texte/#text-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-15/",
+      "destination": "/texte/#text-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-15",
+      "destination": "/texte/#text-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-17/",
+      "destination": "/texte/#text-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-17",
+      "destination": "/texte/#text-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-16-2/",
+      "destination": "/texte/#text-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-16-2",
+      "destination": "/texte/#text-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-18/",
+      "destination": "/texte/#text-18",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-18",
+      "destination": "/texte/#text-18",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-19/",
+      "destination": "/texte/#text-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-19",
+      "destination": "/texte/#text-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-20/",
+      "destination": "/texte/#text-20",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-20",
+      "destination": "/texte/#text-20",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-21/",
+      "destination": "/texte/#text-21",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-21",
+      "destination": "/texte/#text-21",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-22/",
+      "destination": "/texte/#text-22",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-22",
+      "destination": "/texte/#text-22",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-23/",
+      "destination": "/texte/#text-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-23",
+      "destination": "/texte/#text-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-24/",
+      "destination": "/texte/#text-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-24",
+      "destination": "/texte/#text-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-25/",
+      "destination": "/texte/#text-25",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-25",
+      "destination": "/texte/#text-25",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-27/",
+      "destination": "/texte/#text-27",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-27",
+      "destination": "/texte/#text-27",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-28/",
+      "destination": "/texte/#text-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-28",
+      "destination": "/texte/#text-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-29/",
+      "destination": "/texte/#text-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-29",
+      "destination": "/texte/#text-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-30/",
+      "destination": "/texte/#text-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-30",
+      "destination": "/texte/#text-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-26/",
+      "destination": "/texte/#text-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-26",
+      "destination": "/texte/#text-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-31/",
+      "destination": "/texte/#text-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-31",
+      "destination": "/texte/#text-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-32/",
+      "destination": "/texte/#text-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-32",
+      "destination": "/texte/#text-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-33/",
+      "destination": "/texte/#text-33",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-33",
+      "destination": "/texte/#text-33",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-34/",
+      "destination": "/texte/#text-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-34",
+      "destination": "/texte/#text-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-35/",
+      "destination": "/texte/#text-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-35",
+      "destination": "/texte/#text-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-36/",
+      "destination": "/texte/#text-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-36",
+      "destination": "/texte/#text-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-37/",
+      "destination": "/texte/#text-37",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-37",
+      "destination": "/texte/#text-37",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-38/",
+      "destination": "/texte/#text-38",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-38",
+      "destination": "/texte/#text-38",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-40/",
+      "destination": "/texte/#text-40",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-40",
+      "destination": "/texte/#text-40",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-41/",
+      "destination": "/texte/#text-41",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-41",
+      "destination": "/texte/#text-41",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-39/",
+      "destination": "/texte/#text-39",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-39",
+      "destination": "/texte/#text-39",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-42/",
+      "destination": "/texte/#text-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-42",
+      "destination": "/texte/#text-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-44/",
+      "destination": "/texte/#text-44",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-44",
+      "destination": "/texte/#text-44",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-45/",
+      "destination": "/texte/#text-45",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-45",
+      "destination": "/texte/#text-45",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-46/",
+      "destination": "/texte/#text-46",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-46",
+      "destination": "/texte/#text-46",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-47/",
+      "destination": "/texte/#text-47",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-47",
+      "destination": "/texte/#text-47",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-48/",
+      "destination": "/texte/#text-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-48",
+      "destination": "/texte/#text-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-49/",
+      "destination": "/texte/#text-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-49",
+      "destination": "/texte/#text-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-50/",
+      "destination": "/texte/#text-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-50",
+      "destination": "/texte/#text-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-43/",
+      "destination": "/texte/#text-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-43",
+      "destination": "/texte/#text-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-51/",
+      "destination": "/texte/#text-51",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-51",
+      "destination": "/texte/#text-51",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-52/",
+      "destination": "/texte/#text-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-52",
+      "destination": "/texte/#text-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-53/",
+      "destination": "/texte/#text-53",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-53",
+      "destination": "/texte/#text-53",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-54/",
+      "destination": "/texte/#text-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-54",
+      "destination": "/texte/#text-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-55/",
+      "destination": "/texte/#text-55",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-55",
+      "destination": "/texte/#text-55",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-56/",
+      "destination": "/texte/#text-56",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-56",
+      "destination": "/texte/#text-56",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-57/",
+      "destination": "/texte/#text-57",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-57",
+      "destination": "/texte/#text-57",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-58/",
+      "destination": "/texte/#text-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-58",
+      "destination": "/texte/#text-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-59/",
+      "destination": "/texte/#text-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-59",
+      "destination": "/texte/#text-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-60/",
+      "destination": "/texte/#text-60",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-60",
+      "destination": "/texte/#text-60",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-61/",
+      "destination": "/texte/#text-61",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-61",
+      "destination": "/texte/#text-61",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-62/",
+      "destination": "/texte/#text-62",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-62",
+      "destination": "/texte/#text-62",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-63/",
+      "destination": "/texte/#text-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-63",
+      "destination": "/texte/#text-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-64/",
+      "destination": "/texte/#text-64",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-64",
+      "destination": "/texte/#text-64",
+      "statusCode": 301
+    },
+    {
+      "source": "/3512-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3512-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15512-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15512-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7513-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7513-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3515-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3515-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7515-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7515-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15515-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15515-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15515-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15515-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1514-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1514-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3514-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3514-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7514-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7514-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15514-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15514-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1511-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1511-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3511-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3511-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7511-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7511-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15511-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15511-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3694-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3694-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3697-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3697-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3509-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3509-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7509-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7509-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15509-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15509-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1508-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1508-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3508-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3508-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7508-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7508-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15508-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15508-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1507-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1507-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3507-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3507-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7507-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7507-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15507-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15507-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1506-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1506-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3506-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3506-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7506-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7506-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15506-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15506-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3730-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3730-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3505-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3505-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7505-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7505-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15505-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15505-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1504-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1504-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3504-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3504-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7504-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7504-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15504-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15504-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1503-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1503-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3503-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3503-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7503-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7503-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15503-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15503-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1502-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1502-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3502-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3502-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7502-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7502-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15502-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15502-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1501-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1501-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3501-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3501-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7501-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7501-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15501-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15501-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7513-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7513-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3512-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3512-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15512-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15512-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2110-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/2110-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6110-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6110-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7110-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7110-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15110-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15110-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1114-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1114-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6114-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6114-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7114-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7114-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15114-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15114-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1114-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1114-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6114-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/6114-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7114-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7114-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15201-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15201-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1205-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1205-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3205-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3205-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5205-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5205-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15205-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15205-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1207-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1207-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3207-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3207-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7207-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/7207-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15207-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15207-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1208-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1208-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3208-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3208-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15212-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15212-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15208-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15208-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1209-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1209-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3209-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3209-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15213-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15213-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15209-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15209-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3309-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3309-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15323-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15323-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15309-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15309-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3310-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3310-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15322-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15322-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15310-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15310-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1318-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/1318-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3318-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/3318-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15321-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15321-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15318-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/15318-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31318-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31318-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31316-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31316-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31314-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31314-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31313-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31313-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31312-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31312-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31311-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31311-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31310-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31310-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31308-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31308-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31305-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31305-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31304-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31304-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31303-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31303-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31302-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31302-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31301-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31301-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30221-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30221-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30218-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30218-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30216-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30216-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30213-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30213-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32824-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32824-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32821-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32821-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32820-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32820-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32818-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32818-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32817-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32817-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32814-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32814-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32813-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32813-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32812-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32812-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32805-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32805-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32804-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32804-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32803-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32803-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32802-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32802-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32800-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32800-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32635-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32635-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32627-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32627-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31328-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31328-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31327-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31327-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31325-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31325-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31324-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31324-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31320-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31320-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39213-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39213-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39212-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39212-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39211-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39211-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39209-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39209-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39208-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39208-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39207-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39207-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39206-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39206-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39205-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39205-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39204-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39204-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39203-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39203-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39202-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39202-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39201-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39201-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/33728-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/33728-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/33720-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/33720-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32841-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32841-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32830-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32830-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32828-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32828-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32826-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32826-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32825-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32825-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/29234-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/29234-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39233-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39233-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39232-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39232-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39231-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39231-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39230-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39230-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39229-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39229-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39228-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39228-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39227-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39227-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39226-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39226-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39225-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39225-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39224-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39224-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39223-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39223-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39222-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39222-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39221-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39221-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39220-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39220-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39219-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39219-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39218-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39218-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39217-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39217-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39216-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39216-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39215-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39215-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39243-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39243-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39242-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39242-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39241-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39241-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39240-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39240-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39239-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39239-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39238-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39238-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39237-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39237-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39236-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39236-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39235-3/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39235-3",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34904-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34904-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32428-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32428-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32426-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32426-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32416-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32416-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32410-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32410-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32405-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32405-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32403-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32403-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31517-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31517-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31509-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/31509-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30114-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30114-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/30103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39303-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39303-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39302-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39302-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39301-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39301-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34953-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34953-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34951-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34951-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34947-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34947-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34944-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34944-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34940-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34940-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34939-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34939-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34937-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34937-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34934-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34934-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34935-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34935-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34932-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34932-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34930-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34930-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34922-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34922-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34916-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34916-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34915-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34915-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34912-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34912-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34909-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34909-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34906-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/34906-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39322-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39322-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39320-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39320-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39317-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39317-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39316-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39316-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39315-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39315-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39314-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39314-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39313-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39313-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39312-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39312-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39311-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39311-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39310-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39310-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39309-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39309-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39308-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39308-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39307-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39307-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39306-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39306-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39304-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39304-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39345-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39345-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39344-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39344-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39343-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39343-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39342-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39342-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39341-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39341-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39340-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39340-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39339-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39339-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39336-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39336-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39335-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39335-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39333-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39333-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39332-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39332-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39330-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39330-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39329-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39329-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39328-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39328-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39326-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39326-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39325-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39325-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39346-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39346-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5301-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5301-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5316-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5316-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5323-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5323-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5338-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5338-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5364-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5364-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5396-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5396-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5416-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5416-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5433-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5433-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5438-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5438-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5448-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5448-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5460-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5460-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5462-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5462-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5463-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5463-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5464-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5464-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5465-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5465-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5469-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5469-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5471-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5471-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5475-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5475-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5481-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5481-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5482-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5482-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5484-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5484-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5487-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5487-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5488-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5488-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5491-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5491-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5492-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5492-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5493-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5493-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5497-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5497-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5498-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5498-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5504-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5504-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5505-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5505-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5512-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5512-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5515-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5515-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5527-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5527-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5528-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5528-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5532-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5532-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5535-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5535-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5536-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5536-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5537-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5537-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5538-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5538-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5539-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5539-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5540-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5540-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5541-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5541-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5542-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5542-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5543-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5543-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5544-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5544-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5545-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5545-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5548-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5548-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5549-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5549-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5550-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5550-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5551-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5551-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5552-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5552-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5553-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5553-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5555-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5555-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5556-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5556-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5557-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5557-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5558-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5558-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5559-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5559-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5560-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5560-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5562-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5562-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5563-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5563-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5564-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5564-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5565-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5565-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5566-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5566-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5567-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5567-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5568-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5568-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5569-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5569-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5571-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5571-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5572-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5572-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5573-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5573-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5574-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5574-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5575-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5575-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5576-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5576-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5577-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5577-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5578-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5578-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5579-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5579-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5580-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5580-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5581-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5581-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5582-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5582-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5583-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5583-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5584-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5584-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5585-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5585-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5586-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5586-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5587-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/5587-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32708-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32708-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32717-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32717-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32720-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32720-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32757-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/32757-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35103-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35103-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35601-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35601-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35641-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/35641-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39101-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39101-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39102-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39102-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39104-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39104-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39107-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39107-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39108-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39108-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39111-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39111-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39113-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39113-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39115-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39115-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39116-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39116-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39117-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39117-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39124-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39124-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39132-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39132-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39381-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39381-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39600-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39600-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39601-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39601-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39602-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39602-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39603-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39603-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39604-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39604-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39605-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39605-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39606-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39606-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39607-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39607-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39608-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39608-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39609-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39609-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39610-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39610-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39611-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39611-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39612-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39612-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39613-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39613-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39614-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39614-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39615-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39615-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39616-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39616-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39617-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39617-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39618-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39618-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39619-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39619-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39620-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39620-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39621-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39621-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39622-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39622-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39623-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39623-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39624-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39624-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39625-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39625-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39626-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39626-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39627-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39627-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39628-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39628-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39629-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39629-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39630-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39630-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39631-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39631-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39632-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39632-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39633-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39633-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39634-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39634-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39635-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39635-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39636-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39636-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39637-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39637-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39638-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39638-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39639-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39639-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39640-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39640-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39641-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39641-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39642-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39642-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39643-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39643-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39348-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39348-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39347-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39347-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39338-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39338-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39337-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39337-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39334-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39334-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39331-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39331-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39323-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39323-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39321-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39321-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39319-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39319-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39318-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39318-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39305-2/",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/39305-2",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/outdoor-display-2/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/outdoor-display-2",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-fs/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-fs",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-podea/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-podea",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-rotativ/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-rotativ",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-masa/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/referentier-pentru-masa",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/flexibil-iluminat/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/flexibil-iluminat",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/decorativ-bi-positional/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/decorativ-bi-positional",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/curbat-cu-iluminare/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/curbat-cu-iluminare",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/curbat/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/curbat",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/folder-menuboard/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/folder-menuboard",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/reglabil/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/reglabil",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-clamp/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-clamp",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rama-cu-incarcare-laterala/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rama-cu-incarcare-laterala",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-stretch/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-stretch",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/info-topper/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/info-topper",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-clamp-nou/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-clamp-nou",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/fast-note/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/fast-note",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/clipboard/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/clipboard",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/corkboard/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/corkboard",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/write-on-board/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/write-on-board",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoboard/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/autoboard",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-magnetic-cu-pluta-9mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-magnetic-cu-pluta-9mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-magnetic-9mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-magnetic-9mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-cu-pluta-9mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-cu-pluta-9mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-poster-2-fete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-poster-2-fete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-slide-in-2-fete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-slide-in-2-fete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-iluminat-2fete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-iluminat-2fete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-oval/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-oval",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-2-fete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-2-fete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-eco/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-eco",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-iluminat-1-fata/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-iluminat-1-fata",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/raft-acrylic/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/raft-acrylic",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-1-fata/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-info-1-fata",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-premium/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-premium",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-eco-outdoor/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-eco-outdoor",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-stradal-eco-indoor/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-stradal-eco-indoor",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-safe-corners/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-safe-corners",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterproof-people-stopper/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterproof-people-stopper",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/write-on-a-board/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/write-on-a-board",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-rectangular/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-rectangular",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-swing-pro/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-swing-pro",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-wind-pro/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-wind-pro",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-trap/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/poster-trap",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/easy-swap/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/easy-swap",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/people-stopper-tip-piramida/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/people-stopper-tip-piramida",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-waterbase/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-a-waterbase",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterbase-eco-windsign/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterbase-eco-windsign",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-master-eco/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-master-eco",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-pentru-scris-cu-creta/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-pentru-scris-cu-creta",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-din-material-plastic/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-din-material-plastic",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/swinger-batant/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/swinger-batant",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterbase-windsign/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/waterbase-windsign",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-master/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-batant-master",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-tip-t/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/panou-tip-t",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-magnetic/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-magnetic",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-people-stopper/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/a-board-people-stopper",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-fancy/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-fancy",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-35-mm-cu-cheie-waterproof/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-35-mm-cu-cheie-waterproof",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-opti-25-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-opti-25-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-45-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-45-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-32-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-32-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-25-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-25-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-20-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-20-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/cu-incuietoare-pentru-perete-32mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/cu-incuietoare-pentru-perete-32mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-pe-cablu-rame-click-2532mm-2-fete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/sisteme-pe-cablu-rame-click-2532mm-2-fete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/cu-incuietoare-pentru-geam-32-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/cu-incuietoare-pentru-geam-32-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/pentru-geam-253032-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/pentru-geam-253032-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-securizate-253242-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-securizate-253242-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-15mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-click-15mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/desktop-signs/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/desktop-signs",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-cu-prindere-tavan/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-cu-prindere-tavan",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/litere-iluminate-led/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/litere-iluminate-led",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/rama-pentru-geam/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/rama-pentru-geam",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-pentru-perete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-pentru-perete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-pentru-usa/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/placute-pentru-usa",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#semnalistica",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside-cu-roti-2/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside-cu-roti-2",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside-cu-roti/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside-cu-roti",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-coctail-pentru-perete/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-coctail-pentru-perete",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zig-zag-stand-eco/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zig-zag-stand-eco",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/pillar/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/pillar",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/multiside",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/coctail/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/coctail",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rapid/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rapid",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zick-zack-display-2-picioare/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zick-zack-display-2-picioare",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-deco-plus/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-deco-plus",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/monobloc-din-acrilic/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/monobloc-din-acrilic",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zig-zag-stand-portabil/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zig-zag-stand-portabil",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rafturi-laterale-cu-suport-fix/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rafturi-laterale-cu-suport-fix",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zick-zack-display/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/zick-zack-display",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-brosuri-deco/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-brosuri-deco",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-brosuri-cu-2-picioare/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/suport-brosuri-cu-2-picioare",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-de-brosuri-modular/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-de-brosuri-modular",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-slide-in-pentru-suport/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-slide-in-pentru-suport",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rafturi/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rafturi",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-30-mm/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/rame-30-mm",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#rame-si-afisare",
+      "statusCode": 301
+    },
+    {
+      "source": "/buzunare-din-pet/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/buzunare-din-pet",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-foldable/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-foldable",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-oval/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-oval",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-upright/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pliante-upright",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/urna/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/urna",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-l-cu-buzunar/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/tip-l-cu-buzunar",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-rocket/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-rocket",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pyramid/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-pyramid",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-delta/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/holder-delta",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/swingwing/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/swingwing",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-carti-de-vizita/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-carti-de-vizita",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays-multi-buzunar/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays-multi-buzunar",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays-colorate/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays-colorate",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-pliante-pentru-pliante/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/dispenser-pliante-pentru-pliante",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/port-document-tip-l/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/port-document-tip-l",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/port-document-tip-t/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/port-document-tip-t",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/counter-displays",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/roll-up-standard/",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/roll-up-standard",
+      "destination": "/servicii/sisteme-afisare-semnalistica/#standuri-si-expunere",
+      "statusCode": 301
+    },
+    {
+      "source": "/text-:rest*",
+      "destination": "/texte/",
+      "statusCode": 301
+    },
+    {
+      "source": "/texte/page/:rest*",
+      "destination": "/texte/",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-nunta/page/:rest*",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/invitatii-de-botez/page/:rest*",
+      "destination": "/servicii/invitatii-evenimente/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:rest*",
+      "destination": "/texte/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:rest*",
+      "destination": "/texte/",
+      "statusCode": 301
+    }
+  ]
+}
