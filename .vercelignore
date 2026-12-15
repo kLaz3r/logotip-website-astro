@@ -1,5 +1,6 @@
 # Original design references and the font archive are not needed by the build.
-images/
+# Anchor to the repo root so src/assets/images/ is still uploaded.
+/images/
 gontserrat.zip
 .screenshots/
 
